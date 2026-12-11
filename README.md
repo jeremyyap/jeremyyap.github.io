@@ -39,6 +39,6 @@ Social links are in the same file, under `socials`.
 
 ## Deploy
 
-Every push to `master` runs `.github/workflows/deploy.yml`, which builds the site and publishes
+Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes
 `dist/` to GitHub Pages. In the repo's **Settings → Pages**, **Source** must be set to
 **GitHub Actions**.
