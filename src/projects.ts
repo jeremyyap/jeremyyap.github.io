@@ -9,7 +9,7 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-  { title: "Codenames", blurb: "Give one-word clues and find your agents before the assassin finds you.", tag: "PARTY", url: "/codenames/" },
+  { title: "Callsign", blurb: "Give one-word clues and find your agents before the assassin finds you.", tag: "PARTY", url: "/callsign/" },
   { title: "", blurb: "Insert coin to continue.", tag: "SOON", url: "" },
   { title: "", blurb: "Still in the workshop.", tag: "SOON", url: "" },
 ];
