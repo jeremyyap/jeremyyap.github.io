@@ -3,6 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+    # DNS changes don't need a site redeploy.
+    paths-ignore:
+      - "terraform/**"
+      - Makefile
+      - .env.example
   workflow_dispatch:
 
 permissions:

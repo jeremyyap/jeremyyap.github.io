@@ -3,3 +3,11 @@ dist
 *.local
 *.tsbuildinfo
 .DS_Store
+
+# Terraform
+.env
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/*.tfplan
+terraform/crash.log
