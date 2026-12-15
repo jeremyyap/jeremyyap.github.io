@@ -19,25 +19,25 @@ resource "cloudflare_dns_record" "www" {
   ttl     = 1
 }
 
-# xword.jeremyy.dev is delegated to Route 53, managed in jeremyyap/xword.sg
-# (terraform/main.tf). These are its name_servers output; update them if
-# that zone is ever recreated.
-locals {
-  xword_name_servers = [
-    "ns-1455.awsdns-53.org",
-    "ns-1866.awsdns-41.co.uk",
-    "ns-335.awsdns-41.com",
-    "ns-629.awsdns-14.net",
-  ]
-}
+# xword.jeremyy.dev, served by CloudFront (jeremyyap/xword.sg, terraform/).
+# DNS-only: Cloudflare's proxy would put a second CDN in front of CloudFront.
 
-resource "cloudflare_dns_record" "xword_ns" {
-  for_each = toset(local.xword_name_servers)
-
+resource "cloudflare_dns_record" "xword" {
   zone_id = local.zone_id
   name    = "xword.jeremyy.dev"
-  type    = "NS"
-  content = each.value
+  type    = "CNAME"
+  content = "d1o2y20qq35utr.cloudfront.net" # aws_cloudfront_distribution.site
   proxied = false
-  ttl     = 3600
+  ttl     = 300
+}
+
+# Proves ownership of xword.jeremyy.dev to ACM. Keep it: the certificate
+# renews automatically only while this record resolves.
+resource "cloudflare_dns_record" "xword_cert_validation" {
+  zone_id = local.zone_id
+  name    = "_5e2c5f2ffa83aa41c4b5bade5a424ccc.xword.jeremyy.dev"
+  type    = "CNAME"
+  content = "_5bd1187400f83ae9bee37e1d929b40fe.wzccmgtwzk.acm-validations.aws"
+  proxied = false
+  ttl     = 300
 }
