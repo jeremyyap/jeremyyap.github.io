@@ -18,3 +18,26 @@ resource "cloudflare_dns_record" "www" {
   proxied = true
   ttl     = 1
 }
+
+# xword.jeremyy.dev is delegated to Route 53, managed in jeremyyap/xword.sg
+# (terraform/main.tf). These are its name_servers output; update them if
+# that zone is ever recreated.
+locals {
+  xword_name_servers = [
+    "ns-1455.awsdns-53.org",
+    "ns-1866.awsdns-41.co.uk",
+    "ns-335.awsdns-41.com",
+    "ns-629.awsdns-14.net",
+  ]
+}
+
+resource "cloudflare_dns_record" "xword_ns" {
+  for_each = toset(local.xword_name_servers)
+
+  zone_id = local.zone_id
+  name    = "xword.jeremyy.dev"
+  type    = "NS"
+  content = each.value
+  proxied = false
+  ttl     = 3600
+}
