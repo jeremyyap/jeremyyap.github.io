@@ -18,4 +18,6 @@ export type SocialLink = { label: string; url: string };
 
 export const socials: SocialLink[] = [
   { label: "GitHub", url: "https://github.com/jeremyyap" },
+  { label: "LinkedIn", url: "https://www.linkedin.com/in/jeremy-yap" },
+  { label: "Instagram", url: "https://www.instagram.com/jeremyyjl" },
 ];
