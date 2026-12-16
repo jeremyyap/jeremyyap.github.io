@@ -19,18 +19,13 @@ export default function ProjectCard({ project, index }: { project: Project; inde
     );
   }
 
-  const external = /^https?:\/\//.test(url);
   return (
     <li className={`card accent-${accent}`}>
       <PixelSprite name={playableSprites[index % playableSprites.length]} />
       <span className="card__tag">{tag}</span>
       <h3 className="card__title">{title}</h3>
       <p className="card__blurb">{blurb}</p>
-      <a
-        className="card__play"
-        href={url}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      >
+      <a className="card__play" href={url}>
         &gt; PLAY<span className="visually-hidden"> {title}</span>
       </a>
     </li>
