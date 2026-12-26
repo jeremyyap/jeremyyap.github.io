@@ -3,9 +3,11 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-    # DNS changes don't need a site redeploy.
+    # DNS and shared code changes don't need a site redeploy.
     paths-ignore:
       - "terraform/**"
+      - "shared/**"
+      - .github/workflows/shared.yml
       - Makefile
       - .env.example
   workflow_dispatch:
