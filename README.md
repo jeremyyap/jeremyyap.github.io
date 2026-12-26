@@ -11,6 +11,7 @@ so never put keys, secrets or editor lists here.
 | `@jeremyyap/shared/lambda/feedback` | Saves players' feedback on a puzzle, and totals it for editors |
 | `@jeremyyap/shared/lambda/feedbackStore` | Keeps the feedback in a DynamoDB table |
 | `@jeremyyap/shared/web/useFeedback` | React hook for a feedback form: remembers the answer and sends it |
+| `@jeremyyap/shared/web/useFeedbackResults` | React hook for editors: what players thought, a month at a time |
 
 ## Use it in a project
 

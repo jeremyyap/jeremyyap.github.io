@@ -32,6 +32,10 @@
     "./web/useFeedback": {
       "types": "./web/useFeedback.d.mts",
       "default": "./web/useFeedback.mjs"
+    },
+    "./web/useFeedbackResults": {
+      "types": "./web/useFeedbackResults.d.mts",
+      "default": "./web/useFeedbackResults.mjs"
     }
   },
   "files": [

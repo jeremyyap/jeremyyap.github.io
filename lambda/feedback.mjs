@@ -12,11 +12,10 @@
 // feedbackStore.mjs for the real storage.
 
 import { createHmac } from "node:crypto";
+import { MAX_COMMENT, MAX_DAYS } from "../web/feedback.mjs";
 
 export const DIFFICULTIES = ["easy", "right", "hard"];
-export const MAX_COMMENT = 300;
 const MAX_BODY_BYTES = 2 * 1024;
-const MAX_DAYS = 31;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const FEEDBACK_PATH = /^\/api\/feedback\/(\d{4}-\d{2}-\d{2})$/;
 const UUID = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;

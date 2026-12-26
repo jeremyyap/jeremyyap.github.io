@@ -3,6 +3,9 @@
 
 import { sha256Hex } from "./request.mjs";
 
+export const MAX_COMMENT = 300;
+// The most that editors can ask for at once.
+export const MAX_DAYS = 31;
 const RETRY_DELAYS_MS = [2_000, 8_000, 30_000];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 

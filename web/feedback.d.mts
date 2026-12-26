@@ -10,6 +10,8 @@ export type Feedback = {
 export type Solve = { hints?: number | boolean; seconds?: number | null };
 export type FeedbackStatus = "idle" | "saving" | "saved" | "failed";
 
+export const MAX_COMMENT: number;
+export const MAX_DAYS: number;
 export function loadFeedback(date: string): Feedback;
 export function keepFeedback(date: string, feedback: Feedback): void;
 export function createFeedbackSender(
