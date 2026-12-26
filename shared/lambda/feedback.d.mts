@@ -43,7 +43,6 @@ type LambdaReply = {
 };
 
 export const DIFFICULTIES: Difficulty[];
-export const MAX_COMMENT: number;
 export function networkOf(address: string): string;
 export function createFeedbackHandler(deps: {
   store: FeedbackStore;
