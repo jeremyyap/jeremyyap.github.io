@@ -1,13 +1,17 @@
 # Shared code
 
-Login code used by the jeremyy.dev projects. This repo is public, so never put
-keys, secrets or editor lists here.
+Login and feedback code used by the jeremyy.dev projects. This repo is public,
+so never put keys, secrets or editor lists here.
 
 | Import | What it does |
 | --- | --- |
 | `@jeremyyap/shared/lambda/auth` | Checks an Auth0 token in a Lambda |
 | `@jeremyyap/shared/web/request` | Calls a site's own API with the player's token |
 | `@jeremyyap/shared/web/useAccess` | React hook: who is logged in, and are they an editor? |
+| `@jeremyyap/shared/lambda/feedback` | Saves players' feedback on a puzzle, and totals it for editors |
+| `@jeremyyap/shared/lambda/feedbackStore` | Keeps the feedback in a DynamoDB table |
+| `@jeremyyap/shared/web/useFeedback` | React hook for a feedback form: remembers the answer and sends it |
+| `@jeremyyap/shared/web/useFeedbackResults` | React hook for editors: what players thought, a month at a time |
 
 ## Use it in a project
 
@@ -16,7 +20,7 @@ release has a tag, `shared-vX.Y.Z`, that holds only this folder:
 
 ```bash
 echo "allow-git=root" >> .npmrc   # npm 12 blocks GitHub installs without it
-npm install github:jeremyyap/jeremyyap.github.io#shared-v1.0.0
+npm install github:jeremyyap/jeremyyap.github.io#shared-v1.1.0
 ```
 
 A project stays on its version until its `package.json` names a newer tag.
