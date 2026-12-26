@@ -357,6 +357,29 @@ a {
   text-decoration: underline;
 }
 
+/* ---------- Privacy and terms ---------- */
+.legal {
+  max-width: 42rem;
+}
+
+.legal h1 {
+  font-family: var(--font-pixel);
+  font-size: clamp(1.1rem, 5vw, 1.75rem);
+  line-height: 1.5;
+  margin: 1.5rem 0 0.5rem;
+}
+
+.legal h2 {
+  font-family: var(--font-pixel);
+  font-size: 0.85rem;
+  line-height: 1.6;
+  margin: 2.25rem 0 0.75rem;
+}
+
+.legal__date {
+  color: var(--muted);
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,

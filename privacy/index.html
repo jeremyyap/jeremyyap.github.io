@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy policy | jeremyy.dev</title>
+    <meta name="description" content="What jeremyy.dev and its games store about you, and why." />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap"
+    />
+    <link rel="stylesheet" href="/src/styles.css" />
+    <script>
+      // The theme chosen on the homepage, applied before first paint.
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "light" || t === "dark") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root">
+      <header class="topbar">
+        <a class="logo" href="/">JEREMYY<span>.DEV</span></a>
+      </header>
+
+      <main class="legal">
+        <h1>PRIVACY POLICY</h1>
+        <p class="legal__date">Last updated 26 December 2026</p>
+
+        <p>
+          I'm Jeremy, and I run jeremyy.dev. This page covers the jeremyy.dev homepage and the games
+          that use the jeremyy.dev login. At the moment, that's
+          <a href="https://xword.jeremyy.dev">Xword SG</a>.
+        </p>
+
+        <h2>If you don't log in</h2>
+        <p>
+          You can play without an account. Your progress is saved only in your browser: your letters,
+          your solve time and any hints you used. If you make your own crossword, your drafts and
+          word list stay in your browser too.
+        </p>
+
+        <h2>If you log in</h2>
+        <p>
+          Login is run by <a href="https://auth0.com">Auth0</a>. The service you log in with, such as
+          Google, gives Auth0 your name, email address, profile picture and an account ID. I never
+          see your password. Auth0 also uses cookies to keep you logged in, and records logins,
+          including your IP address and browser.
+        </p>
+        <p>
+          The game's own database stores your account ID with your progress on each puzzle. It
+          doesn't store your name or email address.
+        </p>
+
+        <h2>What it's used for</h2>
+        <p>
+          Your details are used to log you in, show your name and picture, and keep your progress in
+          step across your devices. I don't send marketing emails, sell your details or use them for
+          ads. I haven't added any analytics or tracking.
+        </p>
+
+        <h2>Who else handles it</h2>
+        <ul>
+          <li>Auth0 stores your login details.</li>
+          <li>Amazon Web Services hosts Xword SG and stores saved progress, in Singapore.</li>
+          <li>GitHub and Cloudflare serve the jeremyy.dev homepage.</li>
+          <li>Google serves the homepage's fonts.</li>
+        </ul>
+        <p>
+          Like any web host, these services can see your IP address when your browser connects to
+          them. Your profile picture loads from the service you logged in with. I don't share your
+          details with anyone else, unless the law requires it.
+        </p>
+
+        <h2>Keeping and deleting it</h2>
+        <p>
+          Your account and saved progress are kept until you ask me to delete them. To do that, or to
+          ask what's stored about you, message me on
+          <a href="https://www.instagram.com/jeremyyjl">Instagram</a> or
+          <a href="https://www.linkedin.com/in/jeremy-yap">LinkedIn</a>.
+          You can delete what's in your browser by clearing the site's data there.
+        </p>
+        <p>
+          If you log in with Google, you can also remove jeremyy.dev's access in your
+          <a href="https://myaccount.google.com/connections">Google account</a>. That doesn't delete
+          your saved progress.
+        </p>
+
+        <h2>Changes</h2>
+        <p>If this changes, I'll update this page and the date at the top.</p>
+      </main>
+
+      <footer class="footer">
+        <ul class="socials">
+          <li><a href="/">Home</a></li>
+          <li><a href="/terms/">Terms</a></li>
+        </ul>
+      </footer>
+    </div>
+  </body>
+</html>
