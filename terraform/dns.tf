@@ -41,3 +41,14 @@ resource "cloudflare_dns_record" "xword_cert_validation" {
   proxied = false
   ttl     = 300
 }
+
+# login.jeremyy.dev, the login page for xword.jeremyy.dev (an Auth0 custom
+# domain). DNS-only, or Auth0 can't verify it or renew its certificate.
+resource "cloudflare_dns_record" "login" {
+  zone_id = local.zone_id
+  name    = "login.jeremyy.dev"
+  type    = "CNAME"
+  content = "dev-wzadxrbi8nvn8iuk-cd-qyusuxunyoxrhuvp.edge.tenants.us.auth0.com"
+  proxied = false
+  ttl     = 300
+}
