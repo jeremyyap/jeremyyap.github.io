@@ -29,6 +29,12 @@ Add one line to `projects` in [`src/projects.ts`](src/projects.ts):
 
 Social links are in the same file, under `socials`.
 
+## Privacy and terms
+
+`privacy/index.html` and `terms/index.html` are plain pages at `/privacy/` and `/terms/`. Google's
+login screen links to them, so keep their addresses the same, and keep the privacy page true to
+what the games store.
+
 ## Hosting
 
 - This repo is the GitHub Pages **user site**, served at the domain root, so `vite.config.ts`

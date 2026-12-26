@@ -46,6 +46,14 @@ export default function App() {
             </li>
           ))}
         </ul>
+        <ul className="socials">
+          <li>
+            <a href="/privacy/">Privacy</a>
+          </li>
+          <li>
+            <a href="/terms/">Terms</a>
+          </li>
+        </ul>
         <p>© {new Date().getFullYear()} jeremyy.dev</p>
       </footer>
     </>
