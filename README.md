@@ -53,3 +53,28 @@ homepage.
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes
 `dist/` to GitHub Pages. In the repo's **Settings → Pages**, **Source** must be set to
 **GitHub Actions**.
+
+## DNS
+
+`terraform/` holds the DNS records for `jeremyy.dev`, which is on Cloudflare. Pushes to `main` that
+change it run `.github/workflows/terraform.yml`:
+
+1. The **plan** job shows what would change in the run's summary. Pull requests stop here.
+2. The **apply** job waits for approval of the `production` environment, re-plans, checks the plan
+   still matches the reviewed one and applies it. It is skipped when there is nothing to change.
+
+The state is in S3, reached with GitHub's OIDC tokens and two AWS roles defined in
+[xword.sg](https://github.com/jeremyyap/xword.sg) (`terraform/dns_github.tf`). It needs these
+repository settings:
+
+- The `production` environment, with a required reviewer and deployments limited to `main`. Its
+  secret `CLOUDFLARE_EDIT_TOKEN` is a Cloudflare token for the `jeremyy.dev` zone with Zone:Read and
+  DNS:Edit. Keep it in the environment, not the repository, or applies could skip the approval.
+- Repository secret `CLOUDFLARE_READ_TOKEN`: the same, but with DNS:Read.
+- Repository variable `AWS_ACCOUNT_ID`.
+
+To check a plan on your own machine, copy `.env.example` to `.env`, fill it in and run:
+
+```bash
+. ./.env && terraform -chdir=terraform init && terraform -chdir=terraform plan
+```

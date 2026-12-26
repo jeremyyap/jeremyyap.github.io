@@ -1,0 +1,128 @@
+# DNS changes (terraform/).
+# Pull requests: show the Terraform plan.
+# Pushes to main: show the plan, then, once Jeremy approves the "production"
+# environment, apply that same plan.
+name: Terraform
+
+on:
+  pull_request:
+    paths:
+      - "terraform/**"
+      - .github/workflows/terraform.yml
+  push:
+    branches: [main]
+    paths:
+      - "terraform/**"
+      - .github/workflows/terraform.yml
+  workflow_dispatch:
+
+# One run at a time per branch; never cancel an apply halfway through.
+concurrency:
+  group: terraform-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: ap-southeast-1
+  TERRAFORM_VERSION: 1.17.3
+  TF_IN_AUTOMATION: "1"
+  TF_INPUT: "0"
+
+defaults:
+  run:
+    working-directory: terraform
+
+jobs:
+  plan:
+    # Pull requests from forks get no secrets, so they can't be planned.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      # Can read DNS but not change it.
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_READ_TOKEN }}
+    outputs:
+      changes: ${{ steps.plan.outputs.changes }}
+      digest: ${{ steps.plan.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+
+      # For the state, which is in S3. The roles are in jeremyyap/xword.sg,
+      # terraform/dns_github.tf.
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/jeremyy_dns_github_plan
+          aws-region: ${{ env.AWS_REGION }}
+
+      - run: terraform fmt -check
+      - run: terraform init
+      - run: terraform validate
+
+      - name: Terraform plan
+        id: plan
+        run: |
+          # Pull requests only read the state, and a newer push cancels them,
+          # which could leave a lock behind and block applies.
+          lock=$([ "$GITHUB_EVENT_NAME" = pull_request ] && echo false || echo true)
+          set +e
+          terraform plan -lock="$lock" -lock-timeout=5m -detailed-exitcode -out=tfplan
+          code=$?
+          set -e
+          [ "$code" = 1 ] && exit 1
+          echo "changes=$([ "$code" = 2 ] && echo true || echo false)" >> "$GITHUB_OUTPUT"
+          # A fingerprint of the planned changes, so the apply job can check
+          # it applies exactly what was reviewed here.
+          echo "digest=$(terraform show -json tfplan | jq -cS .resource_changes | sha256sum | cut -c1-64)" >> "$GITHUB_OUTPUT"
+          {
+            echo '### Terraform plan'
+            echo '```'
+            terraform show -no-color tfplan
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  apply:
+    needs: plan
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && needs.plan.outputs.changes == 'true'
+    runs-on: ubuntu-latest
+    # Requires Jeremy's approval; only this environment has the Cloudflare
+    # token that can change DNS.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_EDIT_TOKEN }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+        with:
+          terraform_version: ${{ env.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+
+      - uses: aws-actions/configure-aws-credentials@dc15517bef6b1d2dbba9c6871a971c61ecfbc08e # v6.3.2
+        with:
+          role-to-assume: arn:aws:iam::${{ vars.AWS_ACCOUNT_ID }}:role/jeremyy_dns_github_apply
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Apply the reviewed plan
+        env:
+          REVIEWED: ${{ needs.plan.outputs.digest }}
+        run: |
+          terraform init
+          terraform plan -lock-timeout=5m -out=tfplan > /dev/null
+          digest=$(terraform show -json tfplan | jq -cS .resource_changes | sha256sum | cut -c1-64)
+          if [ "$digest" != "$REVIEWED" ]; then
+            echo "::error::The plan changed since it was reviewed. Re-run the workflow to review the new plan."
+            exit 1
+          fi
+          terraform apply -lock-timeout=5m tfplan
