@@ -17,7 +17,8 @@ terraform {
   }
 }
 
-# Reads CLOUDFLARE_API_TOKEN from the environment (see ../.env.example).
+# Reads CLOUDFLARE_API_TOKEN from the environment (see
+# ../.github/workflows/terraform.yml and ../.env.example).
 provider "cloudflare" {}
 
 data "cloudflare_zone" "main" {
