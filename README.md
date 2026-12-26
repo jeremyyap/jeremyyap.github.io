@@ -43,6 +43,11 @@ what the games store.
   at `jeremyy.dev/<repo-name>/`. Their Vite configs need `base: "/<repo-name>/"`.
 - Bigger projects can live on subdomains (e.g. `puzzle.jeremyy.dev`) hosted elsewhere.
 
+## Shared code
+
+[`shared/`](shared/README.md) holds login code that the bigger projects install. It isn't part of the
+homepage.
+
 ## Deploy
 
 Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site and publishes

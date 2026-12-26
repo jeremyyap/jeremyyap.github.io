@@ -1,0 +1,36 @@
+{
+  "name": "@jeremyyap/shared",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Login code shared by the jeremyy.dev projects.",
+  "exports": {
+    "./lambda/auth": {
+      "types": "./lambda/auth.d.mts",
+      "default": "./lambda/auth.mjs"
+    },
+    "./web/request": {
+      "types": "./web/request.d.mts",
+      "default": "./web/request.mjs"
+    },
+    "./web/useAccess": {
+      "types": "./web/useAccess.d.mts",
+      "default": "./web/useAccess.mjs"
+    }
+  },
+  "files": ["lambda", "web"],
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "jose": "^6.3.1"
+  },
+  "peerDependencies": {
+    "react": ">=19"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
