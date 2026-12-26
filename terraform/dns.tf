@@ -42,6 +42,28 @@ resource "cloudflare_dns_record" "xword_cert_validation" {
   ttl     = 300
 }
 
+# cryptic.jeremyy.dev, served by CloudFront (jeremyyap/xword.sg,
+# terraform/cryptic.tf). DNS-only, like xword.jeremyy.dev.
+resource "cloudflare_dns_record" "cryptic" {
+  zone_id = local.zone_id
+  name    = "cryptic.jeremyy.dev"
+  type    = "CNAME"
+  content = "d24x5163t34u33.cloudfront.net"
+  proxied = false
+  ttl     = 300
+}
+
+# Proves ownership of cryptic.jeremyy.dev to ACM. Keep it: the certificate
+# renews automatically only while this record resolves.
+resource "cloudflare_dns_record" "cryptic_cert_validation" {
+  zone_id = local.zone_id
+  name    = "_33f31a32214cec3d740db0be65298f63.cryptic.jeremyy.dev"
+  type    = "CNAME"
+  content = "_24af9488d48937a62158adb8e32b5ee5.wzccmgtwzk.acm-validations.aws"
+  proxied = false
+  ttl     = 300
+}
+
 # login.jeremyy.dev, the login page for xword.jeremyy.dev (an Auth0 custom
 # domain). DNS-only, or Auth0 can't verify it or renew its certificate.
 resource "cloudflare_dns_record" "login" {
