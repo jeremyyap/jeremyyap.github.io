@@ -64,7 +64,7 @@ change it run `.github/workflows/terraform.yml`:
    still matches the reviewed one and applies it. It is skipped when there is nothing to change.
 
 The state is in S3, reached with GitHub's OIDC tokens and two AWS roles defined in
-[xword.sg](https://github.com/jeremyyap/xword.sg) (`terraform/dns_github.tf`). It needs these
+[xword-sg](https://github.com/jeremyyap/xword-sg) (`terraform/dns_github.tf`). It needs these
 repository settings:
 
 - The `production` environment, with a required reviewer and deployments limited to `main`. Its

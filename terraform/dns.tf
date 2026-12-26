@@ -19,7 +19,7 @@ resource "cloudflare_dns_record" "www" {
   ttl     = 1
 }
 
-# xword.jeremyy.dev, served by CloudFront (jeremyyap/xword.sg, terraform/).
+# xword.jeremyy.dev, served by CloudFront (jeremyyap/xword-sg, terraform/).
 # DNS-only: Cloudflare's proxy would put a second CDN in front of CloudFront.
 
 resource "cloudflare_dns_record" "xword" {
@@ -42,8 +42,8 @@ resource "cloudflare_dns_record" "xword_cert_validation" {
   ttl     = 300
 }
 
-# cryptic.jeremyy.dev, served by CloudFront (jeremyyap/xword.sg,
-# terraform/cryptic.tf). DNS-only, like xword.jeremyy.dev.
+# cryptic.jeremyy.dev, served by CloudFront (jeremyyap/cryptic-sg,
+# terraform/site.tf). DNS-only, like xword.jeremyy.dev.
 resource "cloudflare_dns_record" "cryptic" {
   zone_id = local.zone_id
   name    = "cryptic.jeremyy.dev"
