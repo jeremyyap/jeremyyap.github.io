@@ -1,9 +1,9 @@
 {
   "name": "@jeremyyap/shared",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
-  "description": "Login code shared by the jeremyy.dev projects.",
+  "description": "Login and feedback code shared by the jeremyy.dev projects.",
   "exports": {
     "./lambda/auth": {
       "types": "./lambda/auth.d.mts",
@@ -16,9 +16,28 @@
     "./web/useAccess": {
       "types": "./web/useAccess.d.mts",
       "default": "./web/useAccess.mjs"
+    },
+    "./lambda/feedback": {
+      "types": "./lambda/feedback.d.mts",
+      "default": "./lambda/feedback.mjs"
+    },
+    "./lambda/feedbackStore": {
+      "types": "./lambda/feedbackStore.d.mts",
+      "default": "./lambda/feedbackStore.mjs"
+    },
+    "./web/feedback": {
+      "types": "./web/feedback.d.mts",
+      "default": "./web/feedback.mjs"
+    },
+    "./web/useFeedback": {
+      "types": "./web/useFeedback.d.mts",
+      "default": "./web/useFeedback.mjs"
     }
   },
-  "files": ["lambda", "web"],
+  "files": [
+    "lambda",
+    "web"
+  ],
   "scripts": {
     "test": "node --test"
   },
@@ -26,11 +45,18 @@
     "jose": "^6.3.1"
   },
   "peerDependencies": {
+    "@aws-sdk/client-dynamodb": ">=3",
     "react": ">=19"
   },
   "peerDependenciesMeta": {
+    "@aws-sdk/client-dynamodb": {
+      "optional": true
+    },
     "react": {
       "optional": true
     }
+  },
+  "devDependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1190.0"
   }
 }
