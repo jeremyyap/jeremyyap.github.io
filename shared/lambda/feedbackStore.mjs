@@ -8,6 +8,7 @@ import {
   QueryCommand,
   UpdateItemCommand,
 } from "@aws-sdk/client-dynamodb";
+import { readDifficulty } from "../web/feedback.mjs";
 
 const toItem = (date, id, answer) => {
   const item = {
@@ -16,7 +17,7 @@ const toItem = (date, id, answer) => {
     updatedAt: { S: answer.updatedAt },
   };
   const { difficulty, liked, comment, hints, seconds } = answer;
-  if (difficulty !== null) item.difficulty = { S: difficulty };
+  if (difficulty !== null) item.difficulty = { N: String(difficulty) };
   if (liked !== null) item.liked = { BOOL: liked };
   if (comment !== "") item.comment = { S: comment };
   if (typeof hints === "boolean") item.hints = { BOOL: hints };
@@ -29,7 +30,9 @@ const numberOrNull = (value) => (value?.N === undefined ? null : +value.N);
 
 const fromItem = (item) => ({
   id: item.id.S,
-  difficulty: item.difficulty?.S ?? null,
+  difficulty: readDifficulty(
+    item.difficulty?.S ?? numberOrNull(item.difficulty),
+  ),
   liked: item.liked?.BOOL ?? null,
   comment: item.comment?.S ?? "",
   hints: item.hints?.BOOL ?? numberOrNull(item.hints),

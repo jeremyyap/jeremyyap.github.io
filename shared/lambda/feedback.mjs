@@ -12,9 +12,13 @@
 // feedbackStore.mjs for the real storage.
 
 import { createHmac } from "node:crypto";
-import { MAX_COMMENT, MAX_DAYS } from "../web/feedback.mjs";
+import {
+  MAX_COMMENT,
+  MAX_DAYS,
+  MAX_DIFFICULTY,
+  readDifficulty,
+} from "../web/feedback.mjs";
 
-export const DIFFICULTIES = ["easy", "right", "hard"];
 const MAX_BODY_BYTES = 2 * 1024;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const FEEDBACK_PATH = /^\/api\/feedback\/(\d{4}-\d{2}-\d{2})$/;
@@ -31,17 +35,14 @@ const isRealDate = (text) => {
 const isWhole = (value, max) =>
   Number.isInteger(value) && value >= 0 && value <= max;
 
+const isDifficulty = (value) => value !== 0 && isWhole(value, MAX_DIFFICULTY);
+
 // The request's answer without its id, or null if anything in it is wrong.
 function readAnswer(body) {
-  const {
-    difficulty = null,
-    liked = null,
-    comment = "",
-    hints = null,
-    seconds = null,
-  } = body;
+  const { liked = null, comment = "", hints = null, seconds = null } = body;
+  const difficulty = readDifficulty(body.difficulty ?? null);
   const isValid =
-    (difficulty === null || DIFFICULTIES.includes(difficulty)) &&
+    (difficulty === null || isDifficulty(difficulty)) &&
     (liked === null || typeof liked === "boolean") &&
     typeof comment === "string" &&
     comment.length <= MAX_COMMENT &&
@@ -160,6 +161,11 @@ export function createFeedbackHandler({
   };
 }
 
+const mean = (numbers) =>
+  numbers.length === 0
+    ? null
+    : numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+
 const median = (numbers) => {
   const sorted = numbers.toSorted((a, b) => a - b);
   const middle = sorted.length / 2;
@@ -174,26 +180,25 @@ const median = (numbers) => {
 export function summarise(date, rows) {
   const answers = rows.filter((row) => !isEmpty(row));
   const count = (test) => answers.filter(test).length;
-  const hints = answers.map((a) => a.hints).filter((h) => h !== null);
+  const known = (key) => answers.map((a) => a[key]).filter((v) => v !== null);
   return {
     date,
     count: answers.length,
-    difficulty: Object.fromEntries(
-      DIFFICULTIES.map((d) => [d, count((a) => a.difficulty === d)]),
-    ),
+    difficulty: {
+      average: mean(known("difficulty")),
+      // How many chose 1, 2 and so on.
+      counts: Array.from({ length: MAX_DIFFICULTY }, (_, i) =>
+        count((a) => a.difficulty === i + 1),
+      ),
+    },
     liked: {
       yes: count((a) => a.liked === true),
       no: count((a) => a.liked === false),
     },
     // The average, or the share of players who had any if that's all we know.
-    hints:
-      hints.length === 0
-        ? null
-        : hints.reduce((sum, h) => sum + Number(h), 0) / hints.length,
+    hints: mean(known("hints").map(Number)),
     // The median, as some players leave the page open.
-    seconds: median(
-      answers.map((a) => a.seconds).filter((seconds) => seconds !== null),
-    ),
+    seconds: median(known("seconds")),
     comments: answers
       .filter((a) => a.comment !== "")
       .toSorted((a, b) => b.updatedAt.localeCompare(a.updatedAt)),
