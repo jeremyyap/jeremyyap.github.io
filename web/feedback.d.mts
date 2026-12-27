@@ -1,8 +1,7 @@
-import type { Difficulty } from "../lambda/feedback.mjs";
-
 export type Feedback = {
   id: string;
-  difficulty: Difficulty | null;
+  // From 1, the easiest, to MAX_DIFFICULTY.
+  difficulty: number | null;
   liked: boolean | null;
   comment: string;
 };
@@ -11,7 +10,9 @@ export type Solve = { hints?: number | boolean; seconds?: number | null };
 export type FeedbackStatus = "idle" | "saving" | "saved" | "failed";
 
 export const MAX_COMMENT: number;
+export const MAX_DIFFICULTY: number;
 export const MAX_DAYS: number;
+export function readDifficulty<T>(value: T): T | number;
 export function loadFeedback(date: string): Feedback;
 export function keepFeedback(date: string, feedback: Feedback): void;
 export function createFeedbackSender(

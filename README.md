@@ -20,7 +20,7 @@ release has a tag, `shared-vX.Y.Z`, that holds only this folder:
 
 ```bash
 echo "allow-git=root" >> .npmrc   # npm 12 blocks GitHub installs without it
-npm install github:jeremyyap/jeremyyap.github.io#shared-v1.1.0
+npm install github:jeremyyap/jeremyyap.github.io#shared-v2.0.0
 ```
 
 A project stays on its version until its `package.json` names a newer tag.

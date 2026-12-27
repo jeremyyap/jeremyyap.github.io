@@ -64,7 +64,7 @@ const setUp = (options) => {
 
 test("saves an answer, then changes it", async () => {
   const { store, put } = setUp();
-  assert.equal(await put({ id: ID, difficulty: "hard", hints: 2 }), 200);
+  assert.equal(await put({ id: ID, difficulty: 5, hints: 2 }), 200);
   assert.equal(await put({ id: ID, liked: true, comment: " Shiok " }), 200);
   assert.deepEqual(
     [...store.answers.values()],
@@ -88,11 +88,15 @@ test("refuses bad answers", async () => {
   for (const body of [
     "{",
     "null",
-    { difficulty: "hard" },
-    { id: "me", difficulty: "hard" },
+    { difficulty: 5 },
+    { id: "me", difficulty: 5 },
     { id: ID },
     { id: ID, comment: "  " },
     { id: ID, difficulty: "impossible" },
+    { id: ID, difficulty: 0 },
+    { id: ID, difficulty: 6 },
+    { id: ID, difficulty: 2.5 },
+    { id: ID, difficulty: "3" },
     { id: ID, liked: "yes" },
     { id: ID, comment: "x".repeat(301) },
     { id: ID, liked: true, hints: -1 },
@@ -155,10 +159,10 @@ test("an IPv6 network is its first four groups", () => {
 
 test("editors get totals and comments, and can remove an answer", async () => {
   const { store, put } = setUp();
-  await put({ id: otherId(1), difficulty: "hard", hints: 3, seconds: 100 });
+  await put({ id: otherId(1), difficulty: 4, hints: 3, seconds: 100 });
   await put({
     id: otherId(2),
-    difficulty: "hard",
+    difficulty: 5,
     liked: true,
     hints: 0,
     seconds: 300,
@@ -177,7 +181,7 @@ test("editors get totals and comments, and can remove an answer", async () => {
   assert.deepEqual(totals, {
     date: "2026-12-26",
     count: 3,
-    difficulty: { easy: 0, right: 0, hard: 2 },
+    difficulty: { average: 4.5, counts: [0, 0, 0, 1, 1] },
     liked: { yes: 1, no: 1 },
     hints: 1.5,
     seconds: 300,
@@ -217,7 +221,7 @@ test("the DynamoDB store keeps an answer as it was", async () => {
   };
   const store = createFeedbackStore(db, "t");
   const answers = [
-    { difficulty: "easy", liked: false, comment: "Hi", hints: 0, seconds: 61 },
+    { difficulty: 2, liked: false, comment: "Hi", hints: 0, seconds: 61 },
     { difficulty: null, liked: null, comment: "", hints: true, seconds: null },
   ].map((answer) => ({ ...answer, updatedAt: NOW.toISOString() }));
   await store.create("2026-12-26", "a", answers[0]);
@@ -226,6 +230,27 @@ test("the DynamoDB store keeps an answer as it was", async () => {
     { id: "a", ...answers[0] },
     { id: "b", ...answers[1] },
   ]);
+});
+
+test("answers in the old words still count", async () => {
+  const { store, put } = setUp();
+  await put({ id: ID, difficulty: "easy" });
+  assert.equal([...store.answers.values()][0].difficulty, 1);
+
+  const db = {
+    send: async () => ({
+      Items: ["easy", "right", "hard"].map((word) => ({
+        id: { S: word },
+        difficulty: { S: word },
+        updatedAt: { S: NOW.toISOString() },
+      })),
+    }),
+  };
+  const rows = await createFeedbackStore(db, "t").list("2026-12-26");
+  assert.deepEqual(
+    rows.map((row) => row.difficulty),
+    [1, 3, 5],
+  );
 });
 
 test("the DynamoDB store tells a failed condition from an error", async () => {

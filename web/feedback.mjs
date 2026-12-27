@@ -4,10 +4,16 @@
 import { sha256Hex } from "./request.mjs";
 
 export const MAX_COMMENT = 300;
+// Difficulty goes from 1, the easiest, to this.
+export const MAX_DIFFICULTY = 5;
 // The most that editors can ask for at once.
 export const MAX_DAYS = 31;
 const RETRY_DELAYS_MS = [2_000, 8_000, 30_000];
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Before version 2, difficulty was one of three words.
+const OLD_DIFFICULTIES = { easy: 1, right: 3, hard: 5 };
+export const readDifficulty = (value) => OLD_DIFFICULTIES[value] ?? value;
 
 const storageKey = (date) => `feedback:${date}`;
 
@@ -22,7 +28,13 @@ const newFeedback = () => ({
 export function loadFeedback(date) {
   try {
     const saved = JSON.parse(localStorage.getItem(storageKey(date)));
-    if (saved?.id) return { ...newFeedback(), ...saved };
+    if (saved?.id) {
+      return {
+        ...newFeedback(),
+        ...saved,
+        difficulty: readDifficulty(saved.difficulty ?? null),
+      };
+    }
   } catch {
     // Storage disabled: feedback can still be sent.
   }
