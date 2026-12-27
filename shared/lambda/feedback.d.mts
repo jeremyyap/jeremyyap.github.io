@@ -1,7 +1,6 @@
-export type Difficulty = "easy" | "right" | "hard";
-
 export type Answer = {
-  difficulty: Difficulty | null;
+  // From 1, the easiest, to 5.
+  difficulty: number | null;
   liked: boolean | null;
   comment: string;
   // How many, or only whether there were any.
@@ -28,7 +27,8 @@ export type FeedbackStore = {
 export type FeedbackSummary = {
   date: string;
   count: number;
-  difficulty: Record<Difficulty, number>;
+  // counts has how many chose 1, 2 and so on.
+  difficulty: { average: number | null; counts: number[] };
   liked: { yes: number; no: number };
   hints: number | null;
   seconds: number | null;
@@ -42,7 +42,6 @@ type LambdaReply = {
   body: string;
 };
 
-export const DIFFICULTIES: Difficulty[];
 export function networkOf(address: string): string;
 export function createFeedbackHandler(deps: {
   store: FeedbackStore;
