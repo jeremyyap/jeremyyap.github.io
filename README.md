@@ -56,8 +56,9 @@ Every push to `main` runs `.github/workflows/deploy.yml`, which builds the site 
 
 ## DNS
 
-`terraform/` holds the DNS records for `jeremyy.dev`, which is on Cloudflare. Pushes to `main` that
-change it run `.github/workflows/terraform.yml`:
+`terraform/` holds the DNS records for `jeremyy.dev`, which is on Cloudflare, and the route that
+sends `spg.jeremyy.dev` to its Worker ([spg](https://github.com/jeremyyap/spg)). Pushes to `main`
+that change it run `.github/workflows/terraform.yml`:
 
 1. The **plan** job shows what would change in the run's summary. Pull requests stop here.
 2. The **apply** job waits for approval of the `production` environment, re-plans, checks the plan
@@ -68,9 +69,10 @@ The state is in S3, reached with GitHub's OIDC tokens and two AWS roles defined 
 repository settings:
 
 - The `production` environment, with a required reviewer and deployments limited to `main`. Its
-  secret `CLOUDFLARE_EDIT_TOKEN` is a Cloudflare token for the `jeremyy.dev` zone with Zone:Read and
-  DNS:Edit. Keep it in the environment, not the repository, or applies could skip the approval.
-- Repository secret `CLOUDFLARE_READ_TOKEN`: the same, but with DNS:Read.
+  secret `CLOUDFLARE_EDIT_TOKEN` is a Cloudflare token for the `jeremyy.dev` zone with Zone:Read,
+  DNS:Edit and Workers Routes:Edit. Keep it in the environment, not the repository, or applies could
+  skip the approval.
+- Repository secret `CLOUDFLARE_READ_TOKEN`: the same, but with DNS:Read and Workers Routes:Read.
 - Repository variable `AWS_ACCOUNT_ID`.
 
 To check a plan on your own machine, copy `.env.example` to `.env`, fill it in and run:

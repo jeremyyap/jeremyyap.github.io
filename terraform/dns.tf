@@ -74,3 +74,23 @@ resource "cloudflare_dns_record" "login" {
   proxied = false
   ttl     = 300
 }
+
+# spg.jeremyy.dev, Singapore Party Games: a Cloudflare Worker, deployed from
+# jeremyyap/spg. The Worker answers every request, so the record only has to
+# exist and be proxied: 100:: is a reserved address that goes nowhere.
+resource "cloudflare_dns_record" "spg" {
+  zone_id = local.zone_id
+  name    = "spg.jeremyy.dev"
+  type    = "AAAA"
+  content = "100::"
+  proxied = true
+  ttl     = 1
+}
+
+# A route rather than a Workers custom domain, because a custom domain needs a
+# token that can edit every Worker in the account.
+resource "cloudflare_workers_route" "spg" {
+  zone_id = local.zone_id
+  pattern = "spg.jeremyy.dev/*"
+  script  = "spg" # the name in jeremyyap/spg, cloudflare.config.ts
+}
