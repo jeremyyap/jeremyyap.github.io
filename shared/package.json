@@ -1,9 +1,9 @@
 {
   "name": "@jeremyyap/shared",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "type": "module",
-  "description": "Login and feedback code shared by the jeremyy.dev projects.",
+  "description": "Login, feedback and navigation code shared by the jeremyy.dev projects.",
   "exports": {
     "./lambda/auth": {
       "types": "./lambda/auth.d.mts",
@@ -36,6 +36,14 @@
     "./web/useFeedbackResults": {
       "types": "./web/useFeedbackResults.d.mts",
       "default": "./web/useFeedbackResults.mjs"
+    },
+    "./web/solvedToday": {
+      "types": "./web/solvedToday.d.mts",
+      "default": "./web/solvedToday.mjs"
+    },
+    "./web/DailySwitch": {
+      "types": "./web/DailySwitch.d.mts",
+      "default": "./web/DailySwitch.mjs"
     }
   },
   "files": [
