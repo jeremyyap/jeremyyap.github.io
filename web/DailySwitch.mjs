@@ -1,7 +1,8 @@
-// Links between the daily games, with a tick on each one solved today. Each
-// site styles .daily-switch to match its own look.
+// Links between the daily games, with a tick on each one solved today. Their
+// look is in DailySwitch.css. Showing them loads the other games ahead.
 
-import { createElement as h, useSyncExternalStore } from "react";
+import { createElement as h, useEffect, useSyncExternalStore } from "react";
+import { preloadGame } from "./preloadGame.mjs";
 import { isSolvedToday, onSolvedTodayChange } from "./solvedToday.mjs";
 
 const GAMES = [
@@ -28,6 +29,14 @@ function GameLink({ game: { id, name, url }, isCurrent }) {
 
 // current is the game that this site is.
 export function DailySwitch({ current }) {
+  useEffect(() => {
+    for (const { id, url } of GAMES) {
+      if (id !== current) {
+        void preloadGame(`${url}/`);
+      }
+    }
+  }, [current]);
+
   return h(
     "nav",
     { className: "daily-switch", "aria-label": "Daily games" },

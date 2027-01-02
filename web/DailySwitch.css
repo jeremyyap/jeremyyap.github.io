@@ -1,0 +1,91 @@
+/* The links between the daily games: a pill along the bottom that looks the same
+   on every site and stays put when switching. So it uses no site's own
+   variables, and its font is here too: Figtree, with only the letters in the
+   games' names. To add a game with other letters, make the font again:
+
+     pyftsubset figtree-latin-wght-normal.woff2 --text="XwordCryptic" \
+       --flavor=woff2 --output-file=DailySwitch.woff2 */
+@font-face {
+  font-family: "Daily Switch";
+  font-weight: 300 900;
+  src: url("./DailySwitch.woff2") format("woff2");
+}
+
+.daily-switch {
+  --link: #1f4e9c;
+  --shade: rgb(17 17 17 / 0.12);
+
+  position: fixed;
+  /* Half of the window, scrollbar included, as only one page may have one. */
+  left: 50vw;
+  bottom: calc(7px + env(safe-area-inset-bottom));
+  display: flex;
+  height: 34px;
+  border-radius: 17px;
+  background: #fbfaf6;
+  box-shadow: 0 2px 0 var(--shade);
+  color: #111111;
+  font:
+    700 14px / 1.5 "Daily Switch",
+    system-ui,
+    sans-serif;
+  translate: -50%;
+  /* Sites smooth their own text differently. */
+  text-rendering: auto;
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+
+  @media (prefers-color-scheme: dark) {
+    --link: #92b4ec;
+    --shade: rgb(0 0 0 / 0.5);
+
+    background: #2a2a2d;
+    color: #f1ede4;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 92px;
+    color: var(--link);
+    font-weight: 700;
+    text-decoration: none;
+
+    &[aria-current] {
+      color: inherit;
+      font-weight: 800;
+    }
+    /* A dot between the two. */
+    &:first-child {
+      position: relative;
+
+      &::after {
+        content: "";
+        position: absolute;
+        right: -2px;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: #d7261e;
+      }
+    }
+  }
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: var(--link);
+    stroke-width: 2.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  @media (min-width: 900px) and (prefers-color-scheme: light) {
+    height: 38px;
+    border: 2px solid #111111;
+    border-radius: 19px;
+    box-shadow: none;
+  }
+}
