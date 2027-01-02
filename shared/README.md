@@ -14,7 +14,7 @@ lists here.
 | `@jeremyyap/shared/web/useFeedback` | React hook for a feedback form: remembers the answer and sends it |
 | `@jeremyyap/shared/web/useFeedbackResults` | React hook for editors: what players thought, a month at a time |
 | `@jeremyyap/shared/web/solvedToday` | Remembers, across the sites, which daily games the player has solved today |
-| `@jeremyyap/shared/web/DailySwitch` | Links between the daily games, with a tick on those solved today. Each site has its own CSS for it |
+| `@jeremyyap/shared/web/DailySwitch` | Links between the daily games, with a tick on those solved today. Needs `DailySwitch.css` beside it. Showing it loads the other games ahead |
 
 ## Use it in a project
 
@@ -23,7 +23,7 @@ release has a tag, `shared-vX.Y.Z`, that holds only this folder:
 
 ```bash
 echo "allow-git=root" >> .npmrc   # npm 12 blocks GitHub installs without it
-npm install github:jeremyyap/jeremyyap.github.io#shared-v2.1.0
+npm install github:jeremyyap/jeremyyap.github.io#shared-v2.2.0
 ```
 
 A project stays on its version until its `package.json` names a newer tag.
